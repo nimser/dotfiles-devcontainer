@@ -45,12 +45,13 @@ cat << 'MANAGED'
 [url "git@github.com:"]
   pushInsteadOf = git://github.com/
   pushInsteadOf = https://github.com/
+# Ignore the rate-limit GITHUB_TOKEN so Git uses the stored gh login
 [credential "https://github.com"]
   helper =
-  helper = !gh auth git-credential
+  helper = !env -u GH_TOKEN -u GITHUB_TOKEN gh auth git-credential
 [credential "https://gist.github.com"]
   helper =
-  helper = !gh auth git-credential
+  helper = !env -u GH_TOKEN -u GITHUB_TOKEN gh auth git-credential
 [alias]
   cl = clone
   co = checkout
