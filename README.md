@@ -160,7 +160,7 @@ directory, publishing the store only after a successful transfer and Git check.
 Neovim plugin sync remains asynchronous; its log is
 `~/.local/state/nvim/lazy-sync.log`.
 
-### Python notebooks in Code - OSS
+### Python notebooks in VS Code
 
 On workstations with `code` installed, the notebook apply hook runs
 `notebook-setup`: mise's `uv` creates a managed Python 3.13 environment in
@@ -169,15 +169,16 @@ On workstations with `code` installed, the notebook apply hook runs
 extensions. Rerun `notebook-setup` to repair the kernel or missing extensions;
 system Python and project environments are not modified.
 
-Code - OSS uses `~/.config/Code - OSS/User/settings.json`, not the Microsoft
-build's `~/.config/Code/User/settings.json`. Managed modifiers preserve unrelated
-settings and runtime arguments, enable proposed APIs only for the Python/Jupyter
-extensions, associate `.ipynb` files with the notebook editor, and select
-JavaScript environment discovery because Open VSX's universal Python package
-omits the native locator. Restart Code - OSS after applying runtime arguments;
-then open an `.ipynb` and choose **Select Kernel → Jupyter Kernel… →
-Python (notebooks)**. Once used, the kernel also appears in the recent-kernel
-list. Project-specific kernels can still be selected separately.
+Chezmoi configures the interpreter and `.ipynb` association in both the Microsoft
+build (`~/.config/Code/User/settings.json`) and Code - OSS
+(`~/.config/Code - OSS/User/settings.json`). The Code - OSS modifiers also enable
+proposed APIs for Python and Jupyter and select JavaScript environment discovery
+because Open VSX's universal Python package omits the native locator. Restart
+Code - OSS after applying runtime arguments.
+
+Open an `.ipynb` and choose **Select Kernel → Jupyter Kernel… → Python (notebooks)**.
+Once used, the kernel also appears in the recent-kernel list. Project-specific
+kernels can still be selected separately.
 
 IPython 9 kernels using the default profile load
 `~/.ipython/profile_default/ipython_kernel_config.py`. Its `readable-dark`
